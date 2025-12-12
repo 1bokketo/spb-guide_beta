@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Сапог - ваш карманный гид по Санкт-Петербургу</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<div id="app">
+  <div id="welcome" class="screen">
+    <button id="toggle-theme-welcome" class="theme-btn small top-right">◑</button>
+    <div class="welcome-card">
+
+      <div class="glow-blur"></div>
+      <div class="logo-wrapper">
+        <img src="https://i.ibb.co/8t16MTp/520-20251212174755.png" class="logo logo-dark" alt="Сапог логотип">
+        <img src="https://i.ibb.co/9HD66VNQ/520-20251212174716.png" class="logo logo-light" alt="Сапог логотип">
+      </div>
+      <h1>Добро пожаловать!</h1>
+      <p>
+        Устали от заезженных экскурсий по Санкт-Петербургу?<br><br>
+        Представляем вашего нового гида — <b>Сапог</b>!<br><br>
+        Исследуйте авторские маршруты и окунитесь в атмосферу искусства,
+        литературы и кинематографа.
+      </p>
+
+      <button id="btn-start" class="primary start-btn">Начать путешествие</button>
+    </div>
+  </div>
+  </div>
+
+  <div id="map-screen" class="screen hidden">
+    <div id="progress-container" class="hidden">
+      <div id="progress-bar"></div>
+    </div>
+    <header class="topbar">
+
+
+      <button id="menu-toggle" class="icon">☰</button>
+
+      <button id="toggle-theme-main" class="theme-btn small">◑</button>
+
+    </header>
+
+    <div id="map" ></div>
+    <div id="route-panel" class="route-panel hidden">
+      <h3 id="route-panel-title"></h3>
+      <p id="route-panel-desc"></p>
+
+      <div class="route-panel-buttons">
+        <button id="panel-select" class="primary">Выбрать маршрут</button>
+        <button id="panel-cancel" class="secondary">Отменить</button>
+      </div>
+    </div>
+
+      <div id="details-modal" class="details-modal hidden">
+          <div class="details-content">
+              <button id="details-close" class="details-close">✕</button>
+              <div id="details-body"></div>
+          </div>
+      </div>
+
+    <div id="controls" class="controls">
+      <button id="btn-select-route" class="secondary hidden"></button>
+      <button id="btn-cancel-route" class="secondary hidden"></button>
+      <div id="distance" class="distance hidden"></div>
+    </div>
+
+    <nav id="side-menu" class="side-menu hidden">
+
+      <section id="about" class="menu-section">
+        <h3>О нас</h3>
+        <p>
+          Ваш карманный гид по Санкт-Петерг=бургу с авторскими маргрутами!
+          Данное приложение было создано в рамках учебного проекта студентами ГУАП в 2025 году.
+
+        </p>
+      </section>
+      <section id="routes" class="menu-section">
+        <h3>Маршруты</h3>
+        <div id="routes-list" class="routes-categories">Загрузка...</div>
+      </section>
+    </nav>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

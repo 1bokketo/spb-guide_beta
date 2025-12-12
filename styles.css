@@ -1,0 +1,528 @@
+/* =========================================================
+   GLOBAL THEME VARIABLES
+   ========================================================= */
+
+/* DARK THEME (default — deep navy) */
+:root {
+    --bg:    #0a1120;
+    --card:  #121b2f;
+    --text:  #c8d4e3;
+    --muted: #8da2c0;
+    --accent:#4c6ef5;
+
+    --overlay: rgba(0,0,0,0.55);
+    --glass1: rgba(255,255,255,0.06);
+    --glass2: rgba(255,255,255,0.10);
+    --glass3: rgba(255,255,255,0.15);
+    --glass4: rgba(255,255,255,0.20);
+}
+
+/* LIGHT THEME — более голубая, не белая */
+.light {
+    --bg:    #cdd9e6;
+    --card:  #dbe7f2;
+    --text:  #1f2b3a;
+    --muted: #60748c;
+    --accent:#4c6ef5;
+
+    /* все стеклянности теперь тоже голубоватые */
+    --overlay: rgba(0,0,20,0.18);
+    --glass1: rgba(0,40,80,0.05);
+    --glass2: rgba(0,40,80,0.08);
+    --glass3: rgba(0,40,80,0.12);
+    --glass4: rgba(0,40,80,0.18);
+}
+
+/* =========================================================
+   BASE STYLES
+   ========================================================= */
+* { box-sizing: border-box; }
+
+html, body, #app {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Roboto, sans-serif;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    height: 100%;
+}
+
+.hidden { display: none; }
+
+
+/* =========================================================
+   WELCOME SCREEN — очищено, НЕТ свечения/теней/blur
+   ========================================================= */
+
+#welcome {
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border-radius: 18px;
+
+    /* ЧИСТЫЙ ФОН, никакого glow */
+    background: var(--card);
+    border: 1px solid var(--glass2);
+
+    text-align: center;
+}
+
+.welcome-card h1 {
+    font-size: 28px;
+    margin: 0 0 12px;
+    color: var(--text);
+}
+
+.welcome-card p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 0 0 20px;
+}
+
+.start-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+    border: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.primary {
+    background: var(--accent);
+    color: white;
+    width: 100%;
+}
+
+.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--glass1);
+    margin: 6px 0;
+}
+
+
+/* =========================================================
+   MAP + TOPBAR (цвета выровнены с меню)
+   ========================================================= */
+
+.topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+
+    /* одинаково с side-menu */
+    background: var(--glass3);
+    backdrop-filter: blur(6px);
+
+    z-index: 40;
+}
+
+.topbar h2 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.icon {
+    background: transparent;
+    color: var(--text);
+    font-size: 22px;
+}
+
+#map {
+    position: fixed;
+    top: 56px; bottom: 0; left: 0; right: 0;
+    z-index: 10;
+}
+
+
+/* =========================================================
+   SIDE MENU — цвета теперь полностью совпадают с topbar
+   ========================================================= */
+
+.side-menu {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+
+    width: 92%;
+    max-width: 360px;
+    padding: 16px;
+
+    background: var(--card);
+
+    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+
+    overflow: auto;
+
+    transform: translateX(-120%);
+    opacity: 0;
+    transition: transform .35s ease, opacity .35s ease;
+    z-index: 50;
+}
+
+.side-menu.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.side-menu .close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    font-size: 20px;
+    color: var(--text);
+}
+
+
+/* =========================================================
+   ROUTES LIST
+   ========================================================= */
+
+#routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.route-item {
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--glass1);
+    color: var(--text);
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+.controls {
+    position: fixed;
+    left: 10px;
+    bottom: 20px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: calc(100% - 20px);
+    max-width: 420px;
+}
+
+.distance {
+    background: var(--glass2);
+    padding: 8px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+   ========================================================= */
+
+#progress-container {
+    position: fixed;
+    top: 56px;
+    left: 12px; right: 12px;
+    height: 14px;
+
+    background: var(--glass3);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+
+    padding: 2px;
+
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+#progress-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width .35s ease;
+}
+
+
+/* =========================================================
+   CATEGORIES
+   ========================================================= */
+
+.routes-categories { padding: 10px; }
+
+.category-block {
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--glass2);
+}
+
+.category-header {
+    padding: 12px 14px;
+    font-size: 17px;
+    font-weight: 600;
+    background: var(--glass3);
+    color: var(--text);
+    cursor: pointer;
+    transition: background .25s;
+}
+
+.category-header:hover {
+    background: var(--glass4);
+}
+
+.category-inner {
+    padding-left: 10px;
+    background: var(--glass1);
+}
+
+.category-inner .route-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.category-inner .route-item:hover {
+    background: var(--glass3);
+}
+
+
+/* =========================================================
+   THEME BUTTONS
+   ========================================================= */
+
+.theme-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-btn.small {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glass1);
+    color: var(--text);
+    border: 1px solid var(--glass1);
+
+    transition: background .18s ease, transform .12s ease;
+    z-index: 110;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.details-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+
+    background: var(--overlay);
+    backdrop-filter: blur(4px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.details-modal.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.details-content {
+    background: var(--card);
+    color: var(--text);
+    width: 92%;
+    max-width: 400px;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.details-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: 0;
+    font-size: 22px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+#details-body {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ROUTE PANEL
+   ========================================================= */
+
+.route-panel {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    color: var(--text);
+    border-radius: 16px 16px 0 0;
+    z-index: 200;
+    transform: translateY(100%);
+    transition: transform .3s ease;
+}
+
+.route-panel.visible {
+    transform: translateY(0);
+}
+
+.route-panel h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.route-panel p {
+    font-size: 14px;
+    opacity: .9;
+    margin: 0 0 12px;
+}
+
+.route-panel-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (min-width: 720px) {
+    .welcome-card { max-width: 540px; }
+    .side-menu { width: 360px; }
+}
+.logo-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.logo {
+    height: 90px;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* По умолчанию показывается тёмный логотип */
+.logo-light { display: none; }
+
+/* Когда включена светлая тема — наоборот */
+.light .logo-dark { display: none; }
+.light .logo-light { display: block; }
+
+.logo-header {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.logo-h {
+    height: 32px;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* по умолчанию — для тёмной темы */
+.logo-h-light { display: none; }
+
+/* для светлой темы */
+.light .logo-h-dark { display: none; }
+.light .logo-h-light { display: block; }
+
+
+.details-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0;
+}
